@@ -7,3 +7,8 @@ abstract class SwitchEvents extends Equatable {
 }
 
 class ToggleNotification extends SwitchEvents {}
+
+class SliderEvent extends SwitchEvents {
+  final double sliderValue;
+  const SliderEvent({required this.sliderValue});
+}

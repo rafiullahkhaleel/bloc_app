@@ -22,6 +22,7 @@ class SwitchScreen extends StatelessWidget {
               children: [
                 Text('Notification', style: TextStyle(fontSize: 20)),
                 BlocBuilder<SwitchBloc, SwitchStates>(
+                  buildWhen: (p, c) => p.isSwitch != c.isSwitch,
                   builder: (context, state) {
                     return Switch(
                       value: state.isSwitch,
@@ -32,6 +33,33 @@ class SwitchScreen extends StatelessWidget {
                   },
                 ),
               ],
+            ),
+            SizedBox(height: 50),
+            BlocBuilder<SwitchBloc, SwitchStates>(
+              buildWhen: (p, c) => p.sliderValue != c.sliderValue,
+              builder: (context, state) {
+                return Container(
+                  height: 250,
+                  decoration: BoxDecoration(
+                    color: Colors.green.withValues(alpha: state.sliderValue),
+                    borderRadius: .circular(15),
+                  ),
+                );
+              },
+            ),
+            SizedBox(height: 50),
+            BlocBuilder<SwitchBloc, SwitchStates>(
+              buildWhen: (p, c) => p.sliderValue != c.sliderValue,
+              builder: (context, state) {
+                return Slider(
+                  value: state.sliderValue,
+                  onChanged: (value) {
+                    context.read<SwitchBloc>().add(
+                      SliderEvent(sliderValue: value),
+                    );
+                  },
+                );
+              },
             ),
           ],
         ),
