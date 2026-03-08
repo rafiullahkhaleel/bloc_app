@@ -7,6 +7,7 @@ class SwitchBloc extends Bloc<SwitchEvents, SwitchStates> {
     on<ToggleNotification>(_toggleNotification);
     on<SliderEvent>(_slider);
   }
+
   void _toggleNotification(
     ToggleNotification event,
     Emitter<SwitchStates> emit,
